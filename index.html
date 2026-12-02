@@ -385,7 +385,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
   const leer = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const UNIDAD = { botella: ["botella", "botellas", "la botella"], estuche: ["estuche", "estuches", "el estuche"], unidad: ["unidad", "unidades", "la unidad"] };
+  const UNIDAD = { botella: ["botella", "botellas", "la botella"], estuche: ["estuche", "estuches", "el estuche"], unidad: ["unidad", "unidades", "la unidad"], kit: ["kit", "kits", "el kit"] };
   const SUST = { tintos: ["vino", "vinos"], blancos: ["vino", "vinos"], rosados: ["vino", "vinos"], espumantes: ["espumante", "espumantes"], cajas: ["caja", "cajas"], regalos: ["opción", "opciones"], cocktails: ["opción", "opciones"], aceites: ["producto", "productos"] };
   const ORDEN_BODEGAS = ["Nieto Senetiner", "Ruca Malen", "Cadus", "Viña Cobos", "Etchart", "Aimé", "Lira", "Cocinero"];
 
@@ -518,6 +518,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     return ets.length ? `<span class="etiquetas">${ets.join("")}</span>` : "";
   }
   function nombreUnico(p) {
+    if (p.unidad === "kit") return "Kit";
     if (p.seccion === "cajas") return "Caja mix";
     if (/magnum/i.test(p.presentacion)) return "Magnum";
     if (/estuche/i.test(p.presentacion)) return "Estuche";
