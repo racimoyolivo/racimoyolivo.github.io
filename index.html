@@ -61,7 +61,18 @@ button{cursor:pointer}
 .bajada{font-size:18px;line-height:1.35;margin:14px 0 12px;max-width:30ch;text-wrap:balance}
 .datos{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:#E3C9C0}
 .destacado{margin-top:16px;display:inline-block;background:none;border:1px solid rgba(246,238,232,.55);color:var(--sobre-bordo);border-radius:999px;padding:7px 14px;font-size:14px}
-.destacado:hover{background:rgba(246,238,232,.1)}
+.destacado:hover,.ig:hover{background:rgba(246,238,232,.1)}
+.accesos{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.accesos .destacado{margin:0}
+.ig{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(246,238,232,.55);border-radius:999px;padding:7px 14px 7px 11px;font-size:14px;line-height:1.45;color:inherit;text-decoration:none}
+.pie .ig{border-color:var(--bordo);color:var(--bordo);font-weight:600;margin:8px 0 4px}
+.pie .ig:hover{background:#fff}
+@media (min-width:900px){
+  .cabecera{padding:40px 0 34px}
+  .marca svg{width:56px;height:56px}
+  .marca h1{font-size:48px}
+  .bajada{font-size:21px;max-width:44ch}
+}
 .aviso{background:var(--carton);color:var(--bordo-hondo);font-size:14px;padding:10px 0;margin:0}
 
 /* ---------- barra fija: búsqueda y secciones ---------- */
@@ -110,6 +121,31 @@ button{cursor:pointer}
   .lateral-fijo h2{font-family:var(--f-display);font-weight:400;font-size:22px;color:var(--bordo);margin:0 0 6px 15px}
   .btn-bodegas{display:none}
 }
+
+/* ---------- lanzamiento (marca propia): bloque negro y dorado, como su etiqueta ---------- */
+.seccion.lanz{--oro:#D9B36A;--noche:#15120F;background:radial-gradient(120% 90% at 50% 0,#332A20 0,var(--noche) 62%);color:#F4EDE2;border-radius:16px;padding:28px 18px 22px;margin-top:20px;scroll-margin-top:122px}
+.lanz .sobre{margin:0;font-size:13px;font-weight:600;color:var(--oro)}
+.lanz.seccion h2{font-family:var(--f-display);font-weight:400;font-size:clamp(38px,9vw,60px);line-height:1;margin:6px 0 10px;color:var(--oro)}
+.lanz .texto{margin:0;max-width:46ch;text-wrap:pretty}
+.lanz-prods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.lanz-prod{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;background:none;border:0;padding:0;color:inherit;text-align:center}
+.lanz-prod img{height:min(74vw,360px);width:auto;filter:drop-shadow(0 16px 18px rgba(0,0,0,.55));transition:transform .25s ease-out}
+.lanz-prod:hover img{transform:translateY(-6px)}
+.lanz-prod .cual{font-family:var(--f-display);font-size:19px;line-height:1.2;margin-top:16px;text-wrap:balance}
+.lanz-prod .cuanto{font-size:25px;font-weight:800;font-variation-settings:"wdth" 85;font-variant-numeric:tabular-nums;color:var(--oro);margin-top:auto;padding-top:6px}
+.lanz-prod .caja{font-size:14px;color:#D8CDBD}
+.lanz-prod .ver{margin-top:12px;background:var(--oro);color:var(--noche);font-weight:700;border-radius:10px;padding:10px 18px}
+.lanz .pie-lanz{margin:18px 0 0;font-size:14px;color:#D8CDBD}
+.lanz :focus-visible{outline-color:var(--oro)}
+@media (min-width:760px){
+  .seccion.lanz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;align-items:center;padding:36px}
+  .lanz-prods{margin:0;grid-row:1 / 3;grid-column:2}
+  .lanz-texto{align-self:end}
+  .lanz .pie-lanz{align-self:start}
+}
+.tab.lanzamiento{background:#15120F;border-color:#15120F;color:#D9B36A;font-weight:600}
+.tab.ya{background:var(--olivo);border-color:var(--olivo);color:#fff;font-weight:600}
+.et.lanzamiento{background:#15120F;border-color:#15120F;color:#D9B36A}
 
 /* ---------- carta ---------- */
 main{padding-bottom:40px}
@@ -249,7 +285,10 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     </div>
     <p class="bajada" id="bajada"></p>
     <ul class="datos" id="datos"></ul>
-    <button class="destacado" id="destacado" type="button" hidden></button>
+    <div class="accesos">
+      <button class="destacado" id="destacado" type="button" hidden></button>
+      <a class="ig" data-ig target="_blank" rel="noopener" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span></span></a>
+    </div>
   </div>
 </header>
 <p class="aviso" id="aviso" hidden><span class="contenedor" style="display:block"></span></p>
@@ -292,6 +331,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     </ol>
     <p id="txt-entrega"></p>
     <p id="txt-pago"></p>
+    <a class="ig" data-ig target="_blank" rel="noopener" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span></span></a>
     <p class="legal">Beber con moderación. Prohibida su venta a menores de 18 años.</p>
   </div>
 </footer>
@@ -386,7 +426,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
   const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const UNIDAD = { botella: ["botella", "botellas", "la botella"], estuche: ["estuche", "estuches", "el estuche"], unidad: ["unidad", "unidades", "la unidad"], kit: ["kit", "kits", "el kit"] };
-  const SUST = { tintos: ["vino", "vinos"], blancos: ["vino", "vinos"], rosados: ["vino", "vinos"], espumantes: ["espumante", "espumantes"], cajas: ["caja", "cajas"], regalos: ["opción", "opciones"], cocktails: ["opción", "opciones"], aceites: ["producto", "productos"] };
+  const SUST = { especiales: ["producto", "productos"], ya: ["producto", "productos"], tintos: ["vino", "vinos"], blancos: ["vino", "vinos"], rosados: ["vino", "vinos"], espumantes: ["espumante", "espumantes"], cajas: ["caja", "cajas"], regalos: ["opción", "opciones"], cocktails: ["opción", "opciones"], aceites: ["producto", "productos"] };
   const ORDEN_BODEGAS = ["Nieto Senetiner", "Ruca Malen", "Cadus", "Viña Cobos", "Etchart", "Aimé", "Lira", "Cocinero"];
 
   let D = null, PORID = {};
@@ -419,6 +459,11 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     if (/blend|corte|assemblage/.test(c)) return "Blends";
     return "Otras";
   };
+  // Un torrontés dulce aparece tanto en "Dulce" como en "Torrontés".
+  const gruposCepa = p => {
+    const g = grupoCepa(p);
+    return g === "Dulce" && /torrontes/.test(norm(p.cepa + " " + p.nombre)) ? [g, "Torrontés"] : [g];
+  };
 
   fetch("data.json", { cache: "no-store" })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -439,6 +484,12 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
       const b = $("#destacado"); b.textContent = D.destacado.texto; b.hidden = false;
       b.addEventListener("click", () => irA(D.destacado.seccion));
     }
+    if (D.instagram) document.querySelectorAll("[data-ig]").forEach(a => {
+      a.href = "https://www.instagram.com/" + encodeURIComponent(D.instagram) + "/";
+      a.lastElementChild.textContent = "@" + D.instagram;
+      a.setAttribute("aria-label", "Seguinos en Instagram: @" + D.instagram);
+      a.hidden = false;
+    });
     if (D.aviso) { const a = $("#aviso"); a.firstElementChild.textContent = D.aviso; a.hidden = false; }
     $("#txt-plazo").textContent = D.texto_plazo || "";
     $("#txt-entrega").textContent = D.texto_entrega || "";
@@ -446,11 +497,13 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     $("#localidad").innerHTML = (D.localidades || []).map(l => `<option>${esc(l)}</option>`).join("") + '<option value="otra">Otra localidad</option>';
     armarFiltros();
     armarBodegas();
+    const seccionLink = (/^#seccion=([a-z0-9-]+)$/.exec(location.hash) || [])[1];   // link directo a una sección: .../#seccion=ya
     const delLink = bodegaDelLink();   // link directo a una bodega: .../#bodega=ruca-malen
     if (delLink) marcarChips(delLink);
     conectar();
     render();
     actualizarBarra(false);
+    if (seccionLink) requestAnimationFrame(() => irA(seccionLink));
     if (!leer("mayor-18", false)) $("#edad").showModal();
   }
 
@@ -461,7 +514,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
       const txt = norm([p.bodega, p.nombre, p.cepa, p.presentacion, p.anada].join(" "));
       if (palabras.some(w => !txt.includes(w))) return false;
       if (est.bodegas.size && !bodegasDe(p).some(b => est.bodegas.has(b))) return false;
-      if (est.cepas.size && !est.cepas.has(grupoCepa(p))) return false;
+      if (est.cepas.size && !gruposCepa(p).some(c => est.cepas.has(c))) return false;
       if (est.max && precioRef(p) > est.max) return false;
       if (est.inmediata && !p.entrega_inmediata) return false;
       return true;
@@ -484,7 +537,15 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     // Con búsqueda o filtros no se muestra, para no ver cada producto dos veces.
     const sinFiltros = !est.q && !est.bodegas.size && !est.cepas.size && !est.max && !est.inmediata;
     const especiales = sinFiltros ? lista.filter(esEspecial).sort(comparar) : [];
-    const grupos = (especiales.length ? [[{ id: "especiales", nombre: ESPECIAL }, especiales]] : [])
+    // Lo que Ivan ya tiene: también arriba de todo, porque es lo único que llega enseguida.
+    const ya = sinFiltros ? lista.filter(p => p.entrega_inmediata).sort(comparar) : [];
+    const lz = sinFiltros && D.lanzamiento ? lista.filter(p => p.bodega === D.lanzamiento.bodega) : [];
+    if (lz.length) {
+      cont.appendChild(bloqueLanzamiento(D.lanzamiento, lz));
+      presentes.push({ id: "lanzamiento", nombre: D.lanzamiento.bodega });
+    }
+    const NOTAS = { especiales: "También los encontrás en su sección.", ya: "Lo tenemos en stock: te lo llevamos enseguida." };
+    const grupos = (ya.length ? [[{ id: "ya", nombre: "Entrega inmediata" }, ya]] : []).concat(especiales.length ? [[{ id: "especiales", nombre: ESPECIAL }, especiales]] : [])
       .concat(D.secciones.map(s => [s, lista.filter(p => p.seccion === s.id).sort(comparar)]));
     for (const [s, items] of grupos) {
       if (!items.length) continue;
@@ -493,7 +554,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
       const sec = document.createElement("section");
       sec.className = "seccion"; sec.id = "s-" + s.id; sec.dataset.sec = s.id;
       sec.setAttribute("aria-labelledby", "h-" + s.id);
-      const nota = s.id === "especiales" ? '<p class="nota">También los encontrás en su sección.</p>' : "";
+      const nota = NOTAS[s.id] ? `<p class="nota">${NOTAS[s.id]}</p>` : "";
       sec.innerHTML = `<h2 id="h-${s.id}">${esc(s.nombre)}</h2><p class="cuenta">${items.length} ${items.length === 1 ? uno : varios}</p>${nota}<ul class="lista"></ul>`;
       const ul = sec.querySelector(".lista");
       items.forEach(p => ul.appendChild(fila(p)));
@@ -510,11 +571,30 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     marcarBodegas();
     sincronizarLink();
   }
+  function bloqueLanzamiento(l, items) {
+    const sec = document.createElement("section");
+    sec.className = "seccion lanz"; sec.id = "s-lanzamiento"; sec.dataset.sec = "lanzamiento";
+    sec.setAttribute("aria-labelledby", "h-lanzamiento");
+    sec.innerHTML = `<div class="lanz-texto"><p class="sobre">${esc(l.sobre)}</p><h2 id="h-lanzamiento">${esc(l.titulo)}</h2><p class="texto">${esc(l.texto)}</p></div>
+      <ul class="lanz-prods"></ul>${l.nota ? `<p class="pie-lanz">${esc(l.nota)}</p>` : ""}`;
+    items.forEach(p => {
+      const li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.className = "lanz-prod";
+      b.innerHTML = `<img src="${esc(p.recorte || p.img)}" alt="Botella de ${esc(p.bodega + " " + p.nombre)}" decoding="async">
+        <span class="cual">${esc(p.cepa)}</span><span class="cuanto">${plata(p.precio_suelta)}</span>
+        ${p.precio_caja ? `<span class="caja">${plata(Math.round(p.precio_caja / p.unidades_caja))} c/u llevando la caja de ${p.unidades_caja}</span>` : ""}
+        <span class="ver">Lo quiero</span>`;
+      b.setAttribute("aria-label", `${p.bodega} ${p.nombre}. Ver detalle y agregar al pedido`);
+      b.addEventListener("click", () => abrirFicha(p));
+      li.appendChild(b); sec.querySelector(".lanz-prods").appendChild(li);
+    });
+    return sec;
+  }
   function meta(p) { return p.anada ? `${p.presentacion}, cosecha ${p.anada}` : p.presentacion; }
   function etiquetas(p) {
     const ets = [];
     if (p.entrega_inmediata) ets.push('<span class="et inmediata">Entrega inmediata</span>');
-    (p.etiquetas || []).filter(e => e !== "Promo").forEach(e => ets.push(`<span class="et${e === ESPECIAL ? " especial" : ""}">${esc(e)}</span>`));
+    (p.etiquetas || []).filter(e => e !== "Promo").forEach(e => ets.push(`<span class="et${e === ESPECIAL ? " especial" : e === "Lanzamiento" ? " lanzamiento" : ""}">${esc(e)}</span>`));
     return ets.length ? `<span class="etiquetas">${ets.join("")}</span>` : "";
   }
   function nombreUnico(p) {
@@ -533,8 +613,10 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
       return `<span class="p-caja"><span class="lbl">${esc(nombreUnico(p))}</span><b>${plata(p.precio_unico)}</b></span>`;
     }
     const u = UNIDAD[p.unidad] || UNIDAD.botella;
+    const suelta = `<span class="p-suelta"><b>${plata(p.precio_suelta)}</b>${u[2]}</span>`;
+    if (p.precio_caja == null) return suelta;      // stock propio que no llega a una caja
     const cu = Math.round(p.precio_caja / p.unidades_caja);
-    return `<span class="p-suelta"><b>${plata(p.precio_suelta)}</b>${u[2]}</span>` +
+    return suelta +
       `<span class="p-caja"><span class="lbl">${esc(etiquetaCaja(p))}</span><b>${plata(p.precio_caja)}</b><small>${plata(cu)} c/u</small></span>`;
   }
   function fila(p) {
@@ -559,7 +641,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
   let obs = null;
   function renderTabs(presentes) {
     const t = $("#tabs");
-    t.innerHTML = presentes.map(s => `<button type="button" class="tab${s.id === "especiales" ? " especial" : ""}" role="listitem" data-sec="${s.id}">${esc(s.nombre)}</button>`).join("");
+    t.innerHTML = presentes.map(s => `<button type="button" class="tab${{ especiales: " especial", lanzamiento: " lanzamiento", ya: " ya" }[s.id] || ""}" role="listitem" data-sec="${s.id}">${esc(s.nombre)}</button>`).join("");
     t.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => irA(b.dataset.sec)));
     marcarTab(presentes[0] && presentes[0].id);
   }
@@ -668,7 +750,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     } else {
       const cu = Math.round(p.precio_caja / p.unidades_caja);
       opciones = opcion(p, "suelta", `Por ${u[0]}`, plata(p.precio_suelta), "", false) +
-                 opcion(p, "caja", etiquetaCaja(p), plata(p.precio_caja), `${plata(cu)} c/u`, true);
+                 (p.precio_caja == null ? "" : opcion(p, "caja", etiquetaCaja(p), plata(p.precio_caja), `${plata(cu)} c/u`, true));
     }
     const plazo = p.entrega_inmediata ? "Entrega inmediata: lo tenemos en stock." : "Entrega en 5 a 10 días.";
     const suyas = bodegasDe(p);
@@ -774,7 +856,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     const cuenta = (arr) => arr.reduce((m, x) => (x && m.set(x, (m.get(x) || 0) + 1), m), new Map());
     const bod = [...cuenta(D.productos.flatMap(bodegasDe)).entries()].sort((a, b) => b[1] - a[1]);
     $("#f-bodegas").innerHTML = bod.map(([b]) => `<label class="chip"><input type="checkbox" value="${esc(b)}"><span>${esc(b)}</span></label>`).join("");
-    const cep = [...cuenta(D.productos.map(grupoCepa)).entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]);
+    const cep = [...cuenta(D.productos.flatMap(gruposCepa)).entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]);
     $("#f-cepas").innerHTML = cep.map(([c]) => `<label class="chip"><input type="checkbox" value="${esc(c)}"><span>${esc(c)}</span></label>`).join("");
     const precios = D.productos.map(precioRef);
     const r = $("#f-max");
