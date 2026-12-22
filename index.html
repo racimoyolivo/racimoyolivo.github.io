@@ -503,7 +503,10 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     conectar();
     render();
     actualizarBarra(false);
-    if (seccionLink) requestAnimationFrame(() => irA(seccionLink));
+    if (seccionLink) {                 // sin animación, y otra vez cuando ya cargaron las letras (mueven la página)
+      irA(seccionLink, true);
+      if (document.fonts) document.fonts.ready.then(() => irA(seccionLink, true));
+    }
     if (!leer("mayor-18", false)) $("#edad").showModal();
   }
 
@@ -645,9 +648,9 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     t.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => irA(b.dataset.sec)));
     marcarTab(presentes[0] && presentes[0].id);
   }
-  function irA(id) {
+  function irA(id, directo) {
     const el = document.getElementById("s-" + id);
-    if (el) el.scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" });
+    if (el) el.scrollIntoView({ behavior: reducido || directo ? "auto" : "smooth", block: "start" });
     marcarTab(id);
   }
   function marcarTab(id) {
