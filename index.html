@@ -147,6 +147,17 @@ button{cursor:pointer}
 .tab.ya{background:var(--olivo);border-color:var(--olivo);color:#fff;font-weight:600}
 .et.lanzamiento{background:#15120F;border-color:#15120F;color:#D9B36A}
 
+/* ---------- selección premium: cabecera bordó y cartón, con los grupos adentro ---------- */
+.seccion.prem{border:1px solid var(--carton);border-radius:16px;padding:0 16px 6px;margin-top:28px;scroll-margin-top:122px}
+.prem-cab{background:var(--bordo-hondo);color:var(--sobre-bordo);margin:-1px -17px 0;padding:24px 18px 20px;border-radius:16px 16px 0 0}
+.prem.seccion h2{color:var(--carton);font-size:clamp(30px,7vw,40px)}
+.prem-cab p{margin:8px 0 0;max-width:52ch;text-wrap:pretty}
+.prem-cab .cuenta{color:#E3C9C0}
+.prem h3{font-family:var(--f-display);font-weight:400;font-size:21px;color:var(--bordo);margin:22px 0 0}
+.prem .btn-texto{margin:8px 0 4px}
+.tab.premium{background:var(--bordo-hondo);border-color:var(--bordo-hondo);color:var(--carton);font-weight:600}
+.tab.premium[aria-current="true"]{background:var(--bordo);border-color:var(--bordo);color:#fff}
+
 /* ---------- carta ---------- */
 main{padding-bottom:40px}
 main.con-pedido{padding-bottom:110px}
@@ -426,7 +437,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
   const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const UNIDAD = { botella: ["botella", "botellas", "la botella"], estuche: ["estuche", "estuches", "el estuche"], unidad: ["unidad", "unidades", "la unidad"], kit: ["kit", "kits", "el kit"] };
-  const SUST = { especiales: ["producto", "productos"], ya: ["producto", "productos"], tintos: ["vino", "vinos"], blancos: ["vino", "vinos"], rosados: ["vino", "vinos"], espumantes: ["espumante", "espumantes"], cajas: ["caja", "cajas"], regalos: ["opción", "opciones"], cocktails: ["opción", "opciones"], aceites: ["producto", "productos"] };
+  const SUST = { especiales: ["producto", "productos"], premium: ["producto", "productos"], ya: ["producto", "productos"], tintos: ["vino", "vinos"], blancos: ["vino", "vinos"], rosados: ["vino", "vinos"], espumantes: ["espumante", "espumantes"], cajas: ["caja", "cajas"], regalos: ["opción", "opciones"], cocktails: ["opción", "opciones"], aceites: ["producto", "productos"] };
   const ORDEN_BODEGAS = ["Nieto Senetiner", "Ruca Malen", "Cadus", "Viña Cobos", "Etchart", "Aimé", "Lira", "Cocinero"];
 
   let D = null, PORID = {};
@@ -542,6 +553,8 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     const especiales = sinFiltros ? lista.filter(esEspecial).sort(comparar) : [];
     // Lo que Ivan ya tiene: también arriba de todo, porque es lo único que llega enseguida.
     const ya = sinFiltros ? lista.filter(p => p.entrega_inmediata).sort(comparar) : [];
+    // Selección premium: lo de mayor gama (la marca el sistema: precios.es_premium). También sigue en su sección.
+    const premium = sinFiltros ? lista.filter(p => p.premium).sort(comparar) : [];
     const lz = sinFiltros && D.lanzamiento ? lista.filter(p => p.bodega === D.lanzamiento.bodega) : [];
     if (lz.length) {
       cont.appendChild(bloqueLanzamiento(D.lanzamiento, lz));
@@ -549,10 +562,12 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     }
     const NOTAS = { especiales: "También los encontrás en su sección.", ya: "Lo tenemos en stock: te lo llevamos enseguida." };
     const grupos = (ya.length ? [[{ id: "ya", nombre: "Entrega inmediata" }, ya]] : []).concat(especiales.length ? [[{ id: "especiales", nombre: ESPECIAL }, especiales]] : [])
+      .concat(premium.length ? [[{ id: "premium", nombre: "Premium" }, premium]] : [])
       .concat(D.secciones.map(s => [s, lista.filter(p => p.seccion === s.id).sort(comparar)]));
     for (const [s, items] of grupos) {
       if (!items.length) continue;
       presentes.push(s);
+      if (s.id === "premium") { cont.appendChild(bloquePremium(items)); continue; }
       const [uno, varios] = SUST[s.id] || ["producto", "productos"];
       const sec = document.createElement("section");
       sec.className = "seccion"; sec.id = "s-" + s.id; sec.dataset.sec = s.id;
@@ -593,6 +608,38 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     });
     return sec;
   }
+  const MAX_PREMIUM = 8;   // por grupo, antes de "Ver los N"
+  function bloquePremium(items) {
+    const grupo = p => p.seccion === "aceites" ? "Aceites" : /brut|nature/.test(norm(p.nombre)) ? "Espumantes"
+      : ["tintos", "blancos", "rosados"].includes(p.seccion) ? "Vinos" : "Magnum, estuches y cajas";
+    const sec = document.createElement("section");
+    sec.className = "seccion prem"; sec.id = "s-premium"; sec.dataset.sec = "premium";
+    sec.setAttribute("aria-labelledby", "h-premium");
+    sec.innerHTML = `<div class="prem-cab"><h2 id="h-premium">Selección premium</h2>
+      <p>Lo más alto de cada bodega, para regalar o para una ocasión especial.</p>
+      <p class="cuenta">${items.length} ${items.length === 1 ? "producto" : "productos"}. También los encontrás en su sección.</p></div>`;
+    for (const g of ["Vinos", "Espumantes", "Aceites", "Magnum, estuches y cajas"]) {
+      const suyos = items.filter(p => grupo(p) === g);
+      if (!suyos.length) continue;
+      const h = document.createElement("h3"), ul = document.createElement("ul");
+      h.textContent = g; ul.className = "lista";
+      const corte = suyos.length > MAX_PREMIUM + 1 ? MAX_PREMIUM : suyos.length;
+      suyos.slice(0, corte).forEach(p => ul.appendChild(fila(p)));
+      sec.append(h, ul);
+      if (corte < suyos.length) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn-texto"; b.textContent = `Ver los ${suyos.length} ${g.toLowerCase()} premium`;
+        b.addEventListener("click", () => {
+          const nuevos = suyos.slice(corte).map(fila);
+          ul.append(...nuevos); b.remove(); nuevos[0].firstElementChild.focus();
+        });
+        sec.append(b);
+      }
+    }
+    return sec;
+  }
+  // Cajas mix y kits: cuánto sale cada botella, para que se entienda el precio.
+  function porBotella(p) { return p.botellas > 1 ? `${plata(Math.round(p.precio_unico / p.botellas))} la botella` : ""; }
   function meta(p) { return p.anada ? `${p.presentacion}, cosecha ${p.anada}` : p.presentacion; }
   function etiquetas(p) {
     const ets = [];
@@ -613,7 +660,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
   }
   function precios(p) {
     if (p.precio_unico != null) {
-      return `<span class="p-caja"><span class="lbl">${esc(nombreUnico(p))}</span><b>${plata(p.precio_unico)}</b></span>`;
+      return `<span class="p-caja"><span class="lbl">${esc(nombreUnico(p))}</span><b>${plata(p.precio_unico)}</b>${porBotella(p) ? `<small>${porBotella(p)}</small>` : ""}</span>`;
     }
     const u = UNIDAD[p.unidad] || UNIDAD.botella;
     const suelta = `<span class="p-suelta"><b>${plata(p.precio_suelta)}</b>${u[2]}</span>`;
@@ -644,7 +691,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
   let obs = null;
   function renderTabs(presentes) {
     const t = $("#tabs");
-    t.innerHTML = presentes.map(s => `<button type="button" class="tab${{ especiales: " especial", lanzamiento: " lanzamiento", ya: " ya" }[s.id] || ""}" role="listitem" data-sec="${s.id}">${esc(s.nombre)}</button>`).join("");
+    t.innerHTML = presentes.map(s => `<button type="button" class="tab${{ especiales: " especial", lanzamiento: " lanzamiento", ya: " ya", premium: " premium" }[s.id] || ""}" role="listitem" data-sec="${s.id}">${esc(s.nombre)}</button>`).join("");
     t.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => irA(b.dataset.sec)));
     marcarTab(presentes[0] && presentes[0].id);
   }
@@ -749,7 +796,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     const cont = (p.contenido || []).length ? `<p><b>Trae:</b></p><ul class="contenido">${p.contenido.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : "";
     let opciones = "";
     if (p.precio_unico != null) {
-      opciones = opcion(p, "unico", nombreUnico(p), plata(p.precio_unico), "", false);
+      opciones = opcion(p, "unico", nombreUnico(p), plata(p.precio_unico), porBotella(p), false);
     } else {
       const cu = Math.round(p.precio_caja / p.unidades_caja);
       opciones = opcion(p, "suelta", `Por ${u[0]}`, plata(p.precio_suelta), "", false) +
@@ -806,6 +853,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     if (l.tipo === "caja") return `${l.c} ${l.c === 1 ? "caja" : "cajas"} de ${l.p.unidades_caja}`;
     if (l.tipo === "suelta") return `${l.c} ${l.c === 1 ? u[0] : u[1]}`;
     const n = nombreUnico(l.p).toLowerCase();
+    if (n === "kit" && l.p.botellas) return `${l.c} ${l.c === 1 ? "kit" : "kits"} de ${l.p.botellas} botellas`;
     return `${l.c} ${n === "precio" ? "unidad" : n}${l.c === 1 ? "" : (n.endsWith("x") ? "" : "s")}`;
   }
   function actualizarBarra(latir) {
@@ -848,7 +896,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
     const loc = $("#localidad").value === "otra" ? ($("#otra").value.trim() || "otra localidad (a coordinar)") : $("#localidad").value;
     const total = ls.reduce((a, l) => a + l.sub, 0);
     const txt = ["¡Hola! Quiero hacer este pedido:"]
-      .concat(ls.map(l => `• ${describir(l)} de ${l.p.nombre}${l.p.anada ? " " + l.p.anada : ""} (${l.p.bodega}): ${plata(l.sub)}`))
+      .concat(ls.map(l => `• ${describir(l)} de ${l.p.nombre.replace(/^Kit /, "")}${l.p.anada ? " " + l.p.anada : ""} (${l.p.bodega}): ${plata(l.sub)}`))
       .concat([`Total: ${plata(total)}`, `Entregar en: ${loc}`, "¿Me confirmás disponibilidad y día de entrega?"]).join("\n");
     const num = (D.whatsapp || "").replace(/\D/g, "");
     return `https://wa.me/${num}?text=${encodeURIComponent(txt)}`;
